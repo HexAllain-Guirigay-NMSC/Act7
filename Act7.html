@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Activity 7</title>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+
+body{
+    text-align:center;
+    font-family: Arial;
+}
+
+#profile{
+    width:400px;
+    cursor: crosshair;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2><b>CSS cursor property in jQuery</b></h2>
+
+
+
+<img src="profile.jpg" id="profile">
+<p>Clicked: <span id="count">0</span></p>
+
+<script>
+
+$(document).ready(function(){
+
+    var clickCount = 0;
+
+
+    $("#profile").click(function(){
+
+        clickCount++;
+
+        if(clickCount == 5){
+
+            $(this).css("cursor","wait");
+
+        }
+
+        else if(clickCount > 5){
+
+            clickCount = 1;
+
+            $(this).css("cursor","crosshair");
+
+        }
+
+        else{
+
+            $(this).css("cursor","crosshair");
+
+        }
+
+        $("#count").text(clickCount);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
